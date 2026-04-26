@@ -1,0 +1,17 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+@layer base {
+  h1 {
+    color: var(--ui-color-primary-500);
+    @apply text-3xl font-extrabold;
+  }
+
+  .dark h1 {
+    color: var(--ui-color-primary-400);
+  }
+
+  p {
+    @apply text-sm font-medium leading-relaxed tracking-tight my-4;
+  }
+}

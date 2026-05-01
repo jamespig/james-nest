@@ -13,7 +13,7 @@
         icon="i-simple-icons-instagram"
         color="neutral"
         variant="ghost"
-        to="https://go.nuxt.com/discord"
+        to="https://www.instagram.com/jamespig3303/"
         target="_blank"
         aria-label="Instagram"
       />
@@ -21,7 +21,7 @@
         icon="i-simple-icons-linkedin"
         color="neutral"
         variant="ghost"
-        to="https://go.nuxt.com/x"
+        to="https://www.linkedin.com/in/jamespig/"
         target="_blank"
         aria-label="LinkedIn"
       />
@@ -29,7 +29,7 @@
         icon="i-simple-icons-github"
         color="neutral"
         variant="ghost"
-        to="https://github.com/nuxt/nuxt"
+        to="https://github.com/jamespig"
         target="_blank"
         aria-label="GitHub"
       />

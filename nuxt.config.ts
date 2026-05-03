@@ -5,4 +5,15 @@ export default defineNuxtConfig({
   modules: ["@nuxt/ui", "nuxt-og-image", "@nuxt/image", "@nuxt/content"],
   css: ["~/assets/css/main.css"],
   image: {},
+  runtimeConfig: {
+    public: {
+      siteUrl: process.env.NUXT_PUBLIC_SITE_URL || 'https://jamespig.com',
+    },
+  },
+  nitro: {
+    prerender: {
+      crawlLinks: true,
+      routes: ['/sitemap.xml', '/robots.txt'],
+    },
+  },
 });

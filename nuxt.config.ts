@@ -7,13 +7,18 @@ export default defineNuxtConfig({
   image: {},
   runtimeConfig: {
     public: {
-      siteUrl: process.env.NUXT_PUBLIC_SITE_URL || 'https://jamespig.com',
+      siteUrl: process.env.NUXT_PUBLIC_SITE_URL || "https://jamespig.com",
     },
   },
   nitro: {
     prerender: {
       crawlLinks: true,
-      routes: ['/sitemap.xml', '/robots.txt'],
+      routes: ["/sitemap.xml", "/robots.txt"],
+    },
+  },
+  vite: {
+    optimizeDeps: {
+      include: ["@vue/devtools-core", "@vue/devtools-kit"],
     },
   },
 });

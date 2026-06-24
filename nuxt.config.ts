@@ -4,7 +4,9 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   modules: ["@nuxt/ui", "nuxt-og-image", "@nuxt/image", "@nuxt/content"],
   css: ["~/assets/css/main.css"],
-  image: {},
+  image: {
+    domains: ["image.jamespig.com"],
+  },
   runtimeConfig: {
     public: {
       siteUrl: process.env.NUXT_PUBLIC_SITE_URL || "https://jamespig.com",

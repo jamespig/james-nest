@@ -13,6 +13,9 @@ useSeoMeta({
   ogTitle: () => blog.value?.title,
   description: () => blog.value?.description,
   ogDescription: () => blog.value?.description,
+  ogImage: () => blog.value?.meta?.image,
+  twitterImage: () => blog.value?.meta?.image,
+  twitterCard: "summary_large_image",
 });
 </script>
 

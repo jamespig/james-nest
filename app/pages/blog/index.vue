@@ -25,6 +25,7 @@ const { data: posts } = await useAsyncData("blog-posts", async () => {
         :description="post.description"
         :to="post.path"
         :date="new Date(post.meta.date)"
+        :image="post.meta.image"
         variant="ghost"
         orientation="vertical"
         :ui="{

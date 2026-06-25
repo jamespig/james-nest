@@ -12,6 +12,9 @@ export default defineNuxtConfig({
       siteUrl: process.env.NUXT_PUBLIC_SITE_URL || "https://jamespig.com",
     },
   },
+  routeRules: {
+    '/blog/**': { prerender: true }
+  },
   nitro: {
     prerender: {
       crawlLinks: true,

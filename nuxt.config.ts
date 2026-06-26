@@ -5,6 +5,7 @@ export default defineNuxtConfig({
   modules: ["@nuxt/ui", "nuxt-og-image", "@nuxt/image", "@nuxt/content"],
   css: ["~/assets/css/main.css"],
   image: {
+    provider: "none",
     domains: ["image.jamespig.com"],
   },
   runtimeConfig: {
@@ -13,12 +14,13 @@ export default defineNuxtConfig({
     },
   },
   routeRules: {
-    '/blog/**': { prerender: true }
+    "/blog": { prerender: true },
+    "/blog/**": { prerender: true },
   },
   nitro: {
     prerender: {
       crawlLinks: true,
-      routes: ["/sitemap.xml", "/robots.txt"],
+      routes: ["/blog", "/sitemap.xml", "/robots.txt"],
     },
   },
   vite: {

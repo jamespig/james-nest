@@ -4,6 +4,7 @@ definePageMeta({
 });
 
 const route = useRoute();
+const config = useRuntimeConfig();
 const { data: blog } = await useAsyncData(`blog-${route.path}`, () =>
   queryCollection("content").path(route.path).first(),
 );
@@ -16,6 +17,15 @@ useSeoMeta({
   ogImage: () => blog.value?.meta?.image,
   twitterImage: () => blog.value?.meta?.image,
   twitterCard: "summary_large_image",
+});
+
+useHead({
+  link: [
+    {
+      rel: "canonical",
+      href: () => `${config.public.siteUrl}${route.path}`,
+    },
+  ],
 });
 </script>
 

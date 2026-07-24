@@ -3,8 +3,19 @@ title: "重構多步驟表單流程：從全域狀態管理到局部狀態綁定
 description: "將複雜的多步驟表單從依賴全域狀態管理重構，提升程式碼的可讀性與職責清晰度。" 
 date: 2026-05-07 
 category: "Frontend" 
-tags: ["Vue3", "Frontend", "重構", "狀態管理", "FSM"]
+tags: ["Vue3", "Frontend"]
 image: "https://image.jamespig.com/Multi-Step-Form.png"
+ogImage:
+  url: "https://image.jamespig.com/Multi-Step-Form.png"
+sitemap:
+  lastmod: 2026-05-07
+schemaOrg:
+  - "@type": "TechArticle"
+    headline: "多步驟表單流程"
+    author:
+      "@type": "Person"
+      name: "Jamespig"
+    datePublished: "206-05-07"
 ---
 
 在開發互動式網頁應用程式時，我們經常會遇到需要分步執行的複雜表單（例如：建立商店、安裝流程等）。這類功能通常包含多個步驟，每個步驟的資料可能互相依賴，且允許使用者暫時儲存或中途跳離。

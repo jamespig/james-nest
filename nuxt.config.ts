@@ -2,7 +2,13 @@
 export default defineNuxtConfig({
   compatibilityDate: "2025-07-15",
   devtools: { enabled: true },
-  modules: ["@nuxt/ui", "nuxt-og-image", "@nuxt/image", "@nuxt/content"],
+  modules: [
+    "@nuxt/ui",
+    "nuxt-og-image",
+    "@nuxt/image",
+    "@nuxtjs/seo",
+    "@nuxt/content",
+  ],
   css: ["~/assets/css/main.css"],
   image: {
     provider: "none",

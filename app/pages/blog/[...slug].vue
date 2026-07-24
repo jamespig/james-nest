@@ -9,16 +9,9 @@ const { data: blog } = await useAsyncData(`blog-${route.path}`, () =>
   queryCollection("content").path(route.path).first(),
 );
 
-useSeoMeta({
-  title: () => blog.value?.title,
-  ogTitle: () => blog.value?.title,
-  description: () => blog.value?.description,
-  ogDescription: () => blog.value?.description,
-  ogImage: () => blog.value?.meta?.image,
-  twitterImage: () => blog.value?.meta?.image,
-  twitterCard: "summary_large_image",
-});
-
+defineOgImage(blog.value.ogImage);
+useSchemaOrg(blog.value.schemaOrg || []);
+useSeoMeta(blog.value.seo || {});
 useHead({
   link: [
     {

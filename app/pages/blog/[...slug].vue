@@ -8,10 +8,16 @@ const config = useRuntimeConfig();
 const { data: blog } = await useAsyncData(`blog-${route.path}`, () =>
   queryCollection("content").path(route.path).first(),
 );
-
-defineOgImage(blog.value.ogImage);
 useSchemaOrg(blog.value.schemaOrg || []);
-useSeoMeta(blog.value.seo || {});
+useSeoMeta({
+  title: () => blog.value?.title,
+  description: () => blog.value?.description,
+  ogTitle: () => blog.value?.title,
+  ogDescription: () => blog.value?.description,
+  ogImage: () => blog.value?.meta?.image,
+  twitterImage: () => blog.value?.meta?.image,
+  twitterCard: "summary_large_image",
+});
 useHead({
   link: [
     {

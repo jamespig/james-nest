@@ -12,10 +12,12 @@ useSchemaOrg(blog.value.schemaOrg || []);
 useSeoMeta({
   title: () => blog.value?.title,
   description: () => blog.value?.description,
+  // Open Graph
   ogTitle: () => blog.value?.title,
   ogDescription: () => blog.value?.description,
-  ogImage: () => blog.value?.meta?.image,
-  twitterImage: () => blog.value?.meta?.image,
+  ogImage: () => blog.value?.ogImage.url,
+  // Twitter
+  twitterImage: () => blog.value?.ogImage.url,
   twitterCard: "summary_large_image",
 });
 useHead({

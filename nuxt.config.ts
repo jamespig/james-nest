@@ -23,6 +23,10 @@ export default defineNuxtConfig({
     "/blog": { prerender: true },
     "/blog/**": { prerender: true },
   },
+  site:{
+    url: process.env.NUXT_PUBLIC_SITE_URL || "https://jamespig.com",
+    name: "JamesPig Nest",
+  },
   nitro: {
     prerender: {
       crawlLinks: true,

@@ -10,14 +10,12 @@ ogImage:
 sitemap:
   lastmod: 2026-07-25
 schemaOrg:
-
-- "@type": "TechArticle"
-headline: "前端資料管理"
-author:
-  "@type": "Person"
-  name: "Jamespig"
-datePublished: "206-07-25"
-
+  - "@type": "TechArticle"
+    headline: "前端資料管理"
+    author:
+      "@type": "Person"
+      name: "Jamespig"
+    datePublished: "206-07-25"
 ---
 
 先打個預防針，本文是建立在**基礎不足及可能沒有搞懂工具的目的**產生的錯誤用法，請斟酌壓抑怒火XD

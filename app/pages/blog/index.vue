@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { withTrailingSlash } from "ufo";
+
 const { data: posts } = await useAsyncData("blog-posts", async () => {
   const allPosts = await queryCollection("content").all();
   return allPosts.sort((a, b) => {
@@ -7,6 +9,8 @@ const { data: posts } = await useAsyncData("blog-posts", async () => {
     return dateB - dateA;
   });
 });
+
+const postUrl = (path: string) => withTrailingSlash(path);
 </script>
 
 <template>
@@ -23,7 +27,7 @@ const { data: posts } = await useAsyncData("blog-posts", async () => {
         :key="post.path"
         :title="post.title"
         :description="post.description"
-        :to="post.path"
+        :to="postUrl(post.path)"
         :date="new Date(post.meta.date)"
         :image="post.ogImage?.url"
         variant="ghost"

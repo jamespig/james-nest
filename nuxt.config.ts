@@ -14,11 +14,6 @@ export default defineNuxtConfig({
     provider: "none",
     domains: ["image.jamespig.com"],
   },
-  runtimeConfig: {
-    public: {
-      siteUrl: process.env.NUXT_PUBLIC_SITE_URL || "https://jamespig.com",
-    },
-  },
   routeRules: {
     "/blog": { prerender: true },
     "/blog/**": { prerender: true },
@@ -26,11 +21,12 @@ export default defineNuxtConfig({
   site:{
     url: process.env.NUXT_PUBLIC_SITE_URL || "https://jamespig.com",
     name: "JamesPig Nest",
+    trailingSlash: true,
   },
   nitro: {
     prerender: {
       crawlLinks: true,
-      routes: ["/blog", "/sitemap.xml", "/robots.txt"],
+      routes: ["/blog"],
     },
   },
   vite: {

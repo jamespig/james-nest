@@ -12,7 +12,7 @@ const items = computed<NavigationMenuItem[]>(() => [
   },
   {
     label: "Blog",
-    to: "/blog",
+    to: "/blog/",
     active: route.path.startsWith("/blog"),
     icon: 'i-lucide-book',
   }

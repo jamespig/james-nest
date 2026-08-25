@@ -1,10 +1,13 @@
 <script setup lang="ts">
+import { withTrailingSlash } from "ufo";
+
 definePageMeta({
   layout: "blog",
 });
 
 const route = useRoute();
-const config = useRuntimeConfig();
+const site = useSiteConfig();
+const canonicalPath = computed(() => withTrailingSlash(route.path));
 const { data: blog } = await useAsyncData(`blog-${route.path}`, () =>
   queryCollection("content").path(route.path).first(),
 );
@@ -24,7 +27,7 @@ useHead({
   link: [
     {
       rel: "canonical",
-      href: () => `${config.public.siteUrl}${route.path}`,
+      href: () => `${site.url}${canonicalPath.value}`,
     },
   ],
 });
@@ -37,7 +40,7 @@ useHead({
     <template #left>
       <div class="space-y-4">
         <UButton
-          to="/blog"
+          to="/blog/"
           icon="i-lucide-arrow-left-to-line"
           label="back to blog"
           variant="ghost"
@@ -59,7 +62,7 @@ useHead({
         icon="i-lucide-terminal"
       />
       <UButton
-        to="/blog"
+        to="/blog/"
         icon="i-lucide-arrow-left-to-line"
         label="back to blog"
         variant="ghost"

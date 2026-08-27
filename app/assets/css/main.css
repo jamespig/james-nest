@@ -2,16 +2,20 @@
 @import "@nuxt/ui";
 
 @layer base {
-  h1 {
-    color: var(--ui-color-primary-500);
-    @apply text-3xl font-extrabold;
+  body {
+    @apply bg-zinc-50 text-zinc-800;
   }
 
-  .dark h1 {
-    color: var(--ui-color-primary-400);
+  h1 {
+    color: var(--ui-color-primary-600);
+    @apply text-3xl font-extrabold;
   }
 
   p {
     @apply text-sm font-medium leading-relaxed tracking-tight my-4;
+  }
+
+  ::selection {
+    @apply bg-yellow-200 text-rose-400;
   }
 }

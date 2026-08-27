@@ -5,9 +5,9 @@ export default defineAppConfig({
       secondary: "cyan",
       success: "lime",
       info: "blue",
-      warning: "amber",
+      warning: "yellow",
       error: "red",
-      neutral: "slate",
+      neutral: "zinc",
     },
   },
 });

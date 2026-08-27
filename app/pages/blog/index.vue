@@ -1,16 +1,14 @@
 <script setup lang="ts">
 import { withTrailingSlash } from "ufo";
 
-const { data: posts } = await useAsyncData("blog-posts", async () => {
-  const allPosts = await queryCollection("content").all();
-  return allPosts.sort((a, b) => {
-    const dateA = new Date(a.meta.date).getTime();
-    const dateB = new Date(b.meta.date).getTime();
-    return dateB - dateA;
-  });
-});
+const { data: posts } = await useBlogPosts();
 
 const postUrl = (path: string) => withTrailingSlash(path);
+
+useHead({
+  title: "Blog",
+  meta: [{ name: "referrer", content: "no-referrer" }],
+});
 </script>
 
 <template>
@@ -28,14 +26,10 @@ const postUrl = (path: string) => withTrailingSlash(path);
         :title="post.title"
         :description="post.description"
         :to="postUrl(post.path)"
-        :date="new Date(post.meta.date)"
+        :date="new Date(post.date)"
         :image="post.ogImage?.url"
         variant="ghost"
         orientation="vertical"
-        :ui="{
-          date: 'text-secondary-700',
-          description: 'text-secondary-700',
-        }"
       />
     </UBlogPosts>
     <div v-else>

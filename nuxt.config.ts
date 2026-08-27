@@ -20,7 +20,7 @@ export default defineNuxtConfig({
   },
   site:{
     url: process.env.NUXT_PUBLIC_SITE_URL || "https://jamespig.com",
-    name: "JamesPig Nest",
+    name: "JamesPig",
     trailingSlash: true,
   },
   nitro: {

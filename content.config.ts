@@ -11,6 +11,7 @@ export default defineContentConfig({
       type: "page",
       source: "**/*.md",
       schema: z.object({
+        date: z.string(),
         robots: defineRobotsSchema(),
         sitemap: defineSitemapSchema(),
         ogImage: defineOgImageSchema(),

@@ -2,6 +2,10 @@
 @import "@nuxt/ui";
 
 @layer base {
+  :root {
+    color-scheme: light;
+  }
+
   body {
     @apply bg-zinc-50 text-zinc-800;
   }

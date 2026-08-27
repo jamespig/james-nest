@@ -9,6 +9,11 @@ export default defineNuxtConfig({
     "@nuxtjs/seo",
     "@nuxt/content",
   ],
+  ui: {
+    // Disable Nuxt UI's color-mode integration so prior `nuxt-color-mode`
+    // browser preferences cannot re-enable dark mode.
+    colorMode: false,
+  },
   css: ["~/assets/css/main.css"],
   image: {
     provider: "none",

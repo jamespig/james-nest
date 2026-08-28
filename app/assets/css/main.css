@@ -15,8 +15,13 @@
     @apply text-3xl font-extrabold;
   }
 
+  h2 {
+    color: var(--ui-color-secondary-500);
+    @apply text-2xl font-bold;
+  }
+
   p {
-    @apply text-sm font-medium leading-relaxed tracking-tight my-4;
+    @apply text-sm font-medium leading-relaxed tracking-tight;
   }
 
   ::selection {

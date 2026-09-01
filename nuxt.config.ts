@@ -10,9 +10,17 @@ export default defineNuxtConfig({
     "@nuxt/content",
   ],
   ui: {
-    // Disable Nuxt UI's color-mode integration so prior `nuxt-color-mode`
-    // browser preferences cannot re-enable dark mode.
     colorMode: false,
+  },
+  content: {
+    build: {
+      markdown: {
+        highlight: {
+          theme: "github-light",
+          langs: ["vue", "js", "ts", "html", "css", "json", "shell", "md", "yaml"],
+        },
+      },
+    },
   },
   css: ["~/assets/css/main.css"],
   image: {

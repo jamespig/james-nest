@@ -9,5 +9,19 @@ export default defineAppConfig({
       error: "red",
       neutral: "zinc",
     },
+    prose: {
+      pre: {
+        slots: {
+          base: "bg-zinc-200",
+        }
+      },
+      code: {
+        variants: {
+          color: {
+            neutral: "bg-zinc-200",
+          },
+        },
+      },
+    },
   },
 });

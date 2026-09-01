@@ -38,7 +38,7 @@ schemaOrg:
 ## 重構後的架構與設計
 為了讓架構更輕量且易於追蹤，我捨棄了不需要全域共享的 Store 機制，改為在主檔案中統一管理狀態，並透過 `v-model` 將資料雙向綁定至各個子組件。
 重構後的核心程式碼結構
-```
+```vue
 <template>
   <Step1
     v-if="currentStep === 'S1'"
@@ -55,7 +55,7 @@ schemaOrg:
 </template>
 ```
 
-```javaScript
+```js
 import { ref, reactive, computed } from 'vue';
 
 // 宣告所有表單所需資料

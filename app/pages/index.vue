@@ -73,7 +73,7 @@ useHead({
         <nav aria-label="assets" class="mt-2">
           <ul class="flex flex-wrap gap-1" role="list">
             <li>
-              <ULink to="/doc/James_Wang_Resume.pdf" target="_blank">
+              <ULink to="/doc/James_Wang_resume.pdf" target="_blank">
                 <UBadge
                   icon="i-lucide-file-text"
                   variant="soft"

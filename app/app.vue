@@ -16,9 +16,9 @@ useHead({
 
 useSeoMeta({
   ogImage:
-    "https://image.jamespig.com/E27E8E3E-D184-4F02-8A07-E19676D431A9_1_105_c.jpeg",
+    "https://image.jamespig.com/jamespig.jpeg",
   twitterImage:
-    "https://image.jamespig.com/E27E8E3E-D184-4F02-8A07-E19676D431A9_1_105_c.jpeg",
+    "https://image.jamespig.com/jamespig.jpeg",
   twitterCard: "summary_large_image",
 });
 

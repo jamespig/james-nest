@@ -27,4 +27,8 @@
   ::selection {
     @apply bg-yellow-200 text-rose-400;
   }
+
+  mark {
+    @apply bg-yellow-200 text-[#ec003f] px-1;
+  }
 }

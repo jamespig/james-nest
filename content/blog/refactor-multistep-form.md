@@ -6,7 +6,7 @@ date: 2026-05-07
 category: "Frontend"
 tags: ["Vue3", "Frontend"]
 ogImage:
-  url: "[https://image.jamespig.com/1F36CD54-ADC8-4F82-BD44-954488DB1C77_1_105_c.jpeg](https://image.jamespig.com/1F36CD54-ADC8-4F82-BD44-954488DB1C77_1_105_c.jpeg)"
+  url: "[https://image.jamespig.com/Multi-Step-Form.png](https://image.jamespig.com/Multi-Step-Form.png)"
 sitemap:
   lastmod: 2026-09-19
 schemaOrg:

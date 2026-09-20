@@ -1,12 +1,12 @@
 ---
 
 title: "其實沒有一定要用Pinia" 
-description: "反思是否因為工具而思考固化。" 
+description: "反思是否因為思考固化而濫用工具。" 
 date: 2026-07-25 
 category: "Frontend" 
 tags: ["Vue3", "Frontend"]
 ogImage:
-  url: "https://image.jamespig.com/Father-To-Son.png"
+  url: "https://image.jamespig.com/Wrong-Tool.png"
 sitemap:
   lastmod: 2026-07-25
 schemaOrg:

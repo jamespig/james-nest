@@ -27,7 +27,6 @@ useHead({
         :description="post.description"
         :to="postUrl(post.path)"
         :date="new Date(post.date)"
-        :image="post.ogImage?.url"
         variant="ghost"
         orientation="vertical"
       />

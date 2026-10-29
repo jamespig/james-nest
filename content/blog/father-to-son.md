@@ -6,7 +6,7 @@ date: 2026-07-25
 category: "Frontend" 
 tags: ["Vue3", "Frontend"]
 ogImage:
-  url: "https://image.jamespig.com/Wrong-Tool.png"
+  url: ""
 sitemap:
   lastmod: 2026-07-25
 schemaOrg:

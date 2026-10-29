@@ -1,6 +1,7 @@
 <script setup lang="ts">
 useHead({
-  title: "Home",
+  title: "JamesPig",
+  titleTemplate: "%s",
 });
 </script>
 

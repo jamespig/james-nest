@@ -26,7 +26,7 @@ const items = computed<NavigationMenuItem[]>(() => [
 <template>
   <UHeader>
     <template #title>
-      <NuxtImg alt="JamesPig Logo" class="h-6 w-auto" src="/Jamespig.svg" />
+      <NuxtImg alt="JamesPig" class="h-6 w-auto" src="/Jamespig.svg" />
     </template>
 
     <UNavigationMenu

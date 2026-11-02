@@ -97,7 +97,7 @@ watch(() => route.fullPath, closeMenu);
       >
         <NuxtLink
           to="/blog/"
-          class="flex h-24 w-full shrink-0 items-center justify-center bg-violet-700 text-3xl font-extrabold text-white transition-colors duration-150 focus-visible:outline-3 focus-visible:outline-lime-400 focus-visible:outline-offset-[-4px] active:bg-violet-800"
+          class="flex h-18 w-full shrink-0 items-center justify-center bg-violet-700 text-3xl font-extrabold text-white transition-colors duration-150 focus-visible:outline-3 focus-visible:outline-lime-400 focus-visible:outline-offset-[-4px] active:bg-violet-800"
           :aria-current="isBlog ? 'page' : undefined"
           @click="closeMenu"
         >

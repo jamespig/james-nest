@@ -7,6 +7,7 @@
 
 @layer theme {
   :root {
+    --ui-header-height: 4.5rem;
     --ui-bg: #000;
     --ui-bg-muted: #09090b;
     --ui-bg-elevated: #18181b;
@@ -22,6 +23,12 @@
     --ui-border-muted: var(--ui-color-neutral-700);
     --ui-border-accented: var(--ui-color-neutral-700);
     --ui-border-inverted: #fff;
+  }
+
+  @media (min-width: 40rem) {
+    :root {
+      --ui-header-height: 5rem;
+    }
   }
 }
 

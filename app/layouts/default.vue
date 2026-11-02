@@ -1,6 +1,6 @@
 <template>
   <Header />
-  <UMain>
+  <UMain class="min-h-[calc(100dvh-var(--ui-header-height))]">
     <slot name="left" />
     <slot />
     <slot name="right" />

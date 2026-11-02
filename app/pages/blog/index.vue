@@ -13,7 +13,6 @@ useHead({
 
 <template>
   <UContainer :ui="{ base: 'max-w-lg py-10' }">
-    <h1 class="pb-4">Blog</h1>
     <!-- 文章列表 -->
     <UBlogPosts
       v-if="posts.length > 0"

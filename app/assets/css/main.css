@@ -2,25 +2,45 @@
 @import "@nuxt/ui";
 
 @theme static {
-  --color-hero-surface: var(--ui-bg);
+  --color-hero-surface: #000;
+}
+
+@layer theme {
+  :root {
+    --ui-bg: #000;
+    --ui-bg-muted: #09090b;
+    --ui-bg-elevated: #18181b;
+    --ui-bg-accented: #27272a;
+    --ui-bg-inverted: #fff;
+    --ui-text-dimmed: var(--ui-color-neutral-500);
+    --ui-text-muted: var(--ui-color-neutral-400);
+    --ui-text-toned: var(--ui-color-neutral-300);
+    --ui-text: var(--ui-color-neutral-200);
+    --ui-text-highlighted: #fff;
+    --ui-text-inverted: #18181b;
+    --ui-border: var(--ui-color-neutral-800);
+    --ui-border-muted: var(--ui-color-neutral-700);
+    --ui-border-accented: var(--ui-color-neutral-700);
+    --ui-border-inverted: #fff;
+  }
 }
 
 @layer base {
   :root {
-    color-scheme: light;
+    color-scheme: dark;
   }
 
   body {
-    @apply bg-zinc-50 text-zinc-800;
+    @apply bg-black text-zinc-200;
   }
 
   h1 {
-    color: var(--ui-color-primary-800);
+    color: var(--ui-color-primary-300);
     @apply text-3xl font-extrabold;
   }
 
   h2 {
-    color: var(--ui-color-primary-700);
+    color: var(--ui-color-primary-300);
     @apply text-2xl font-bold;
   }
 

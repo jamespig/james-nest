@@ -12,13 +12,13 @@ export default defineAppConfig({
     prose: {
       pre: {
         slots: {
-          base: "bg-zinc-200",
+          base: "bg-zinc-900",
         }
       },
       code: {
         variants: {
           color: {
-            neutral: "bg-zinc-200",
+            neutral: "bg-zinc-800",
           },
         },
       },

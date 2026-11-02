@@ -10,7 +10,10 @@ import { consoleQuizQuestions } from "./data/consoleQuiz";
 
 useHead({
   title: "JamesPig",
-  meta: [{ name: "description", content: "記錄生活的地方。" }],
+  meta: [
+    { name: "description", content: "記錄生活的地方。" },
+    { name: "theme-color", content: "#000000" },
+  ],
   link: [{ rel: "icon", type: "image/x-icon", href: "/favicon.svg" }],
 });
 

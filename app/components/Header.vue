@@ -22,9 +22,11 @@ watch(() => route.fullPath, closeMenu);
 <template>
   <header
     @keydown.esc="onEscape"
-    class="sticky top-0 z-20 bg-zinc-50 sm:relative"
+    class="sticky top-0 z-20 bg-orange-500 sm:relative"
   >
-    <div class="relative z-10 grid h-18 grid-cols-[1fr_auto_1fr] items-center sm:h-20">
+    <div
+      class="relative z-10 grid h-18 grid-cols-[1fr_auto_1fr] items-center sm:h-20"
+    >
       <span aria-hidden="true" />
 
       <NuxtLink
@@ -42,7 +44,10 @@ watch(() => route.fullPath, closeMenu);
         />
       </NuxtLink>
 
-      <nav aria-label="Main navigation" class="hidden h-full justify-self-end sm:flex">
+      <nav
+        aria-label="Main navigation"
+        class="hidden h-full justify-self-end sm:flex"
+      >
         <NuxtLink
           to="/blog/"
           class="inline-flex h-full w-36 items-center justify-center bg-violet-700 text-xl font-bold text-white transition-colors duration-150 hover:bg-violet-800 focus-visible:outline-3 focus-visible:outline-lime-400 focus-visible:outline-offset-[-4px]"
@@ -55,12 +60,7 @@ watch(() => route.fullPath, closeMenu);
       <button
         ref="menuButton"
         type="button"
-        class="grid size-18 touch-manipulation select-none justify-self-end place-items-center transition-colors duration-150 focus-visible:outline-3 focus-visible:outline-violet-500 focus-visible:outline-offset-[-4px] [-webkit-tap-highlight-color:transparent] sm:hidden"
-        :class="
-          isMenuOpen
-            ? 'bg-violet-700 text-white'
-            : 'bg-lime-400 text-zinc-900 active:bg-lime-300'
-        "
+        class="grid bg-violet-700 text-white size-18 touch-manipulation select-none justify-self-end place-items-center transition-colors duration-150 focus-visible:outline-3 focus-visible:outline-violet-500 focus-visible:outline-offset-[-4px] [-webkit-tap-highlight-color:transparent] sm:hidden"
         :aria-label="isMenuOpen ? 'Close menu' : 'Open menu'"
         :aria-expanded="isMenuOpen"
         aria-controls="mobile-navigation"
@@ -93,7 +93,7 @@ watch(() => route.fullPath, closeMenu);
         v-show="isMenuOpen"
         id="mobile-navigation"
         aria-label="Mobile navigation"
-        class="fixed inset-x-0 top-18 bottom-0 flex flex-col overflow-y-auto overscroll-contain bg-zinc-50 [clip-path:inset(0_0_0_0)] sm:hidden"
+        class="fixed inset-x-0 top-18 bottom-0 flex flex-col overflow-y-auto overscroll-contain bg-white [clip-path:inset(0_0_0_0)] sm:hidden"
       >
         <NuxtLink
           to="/blog/"

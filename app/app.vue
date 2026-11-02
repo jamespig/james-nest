@@ -24,6 +24,14 @@ useSeoMeta({
 
 onMounted(() => {
   let currentQuestionIndex = 0;
+  const questionStyle =
+    "color: #fff; background-color: #7008e7; padding: 8px 12px; font-size: 14px; font-weight: bold;";
+  const instructionStyle =
+    "color: #fff; background-color: #18181b; padding: 8px 12px; font-size: 12px;";
+  const successStyle =
+    "color: #18181b; background-color: #9ae600; padding: 8px 12px; font-family: monospace; font-size: 12px;";
+  const failureStyle =
+    "color: #fff; background-color: #18181b; padding: 8px 12px; font-family: monospace; font-size: 12px;";
 
   const printQuestion = () => {
     const quiz = consoleQuizQuestions[currentQuestionIndex];
@@ -31,18 +39,18 @@ onMounted(() => {
     if (!quiz) {
       console.log(
         "%c你已完成全部題目！敬請期待更多題目。",
-        "color: #ec003f; background-color: #fcc800; padding: 8px 12px; font-size: 14px; font-weight: bold;",
+        questionStyle,
       );
       return;
     }
 
     console.log(
       "%c" + quiz.question,
-      "color: #ec003f; background-color: #fcc800; padding: 8px 12px; font-size: 14px; font-weight: bold;",
+      questionStyle,
     );
     console.log(
       '%c請複製Answer("你的答案")並將回答取代「你的答案」作答。',
-      "color: #ec003f; background-color: #fcc800; padding: 8px 12px; font-size: 12px;",
+      instructionStyle,
     );
   };
 
@@ -59,7 +67,7 @@ onMounted(() => {
     if (isCorrect) {
       console.log(
         "%c" + quiz.successMessage,
-        "color: #ec003f; background-color: #7ccf00; padding: 8px 12px; font-family: monospace; font-size: 12px;",
+        successStyle,
       );
       if (quiz.successArt) console.log(quiz.successArt);
       currentQuestionIndex += 1;
@@ -67,7 +75,7 @@ onMounted(() => {
     } else {
       console.log(
         "%c" + quiz.failureMessage,
-        "color: #fcc800; background-color: #ec003f; padding: 8px 12px; font-family: monospace; font-size: 12px;",
+        failureStyle,
       );
     }
   };

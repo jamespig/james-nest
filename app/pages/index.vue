@@ -6,10 +6,35 @@ useHead({
 </script>
 
 <template>
+  <UPageHero
+    title="James Wang"
+    :ui="{
+      root: 'bg-hero-surface border-b-8 border-secondary-400',
+      title: 'text-primary-900',
+    }"
+  >
+    <template #description>
+      <div class="flex flex-wrap justify-center gap-2">
+        <UBadge
+          icon="i-lucide-map-pin"
+          variant="subtle"
+          :ui="{ base: 'bg-primary-700 text-white rounded-none' }"
+        >
+          Taiwan, Taipei
+        </UBadge>
+        <UBadge
+          icon="i-lucide-code-xml"
+          variant="subtle"
+          :ui="{ base: 'bg-secondary-400 text-zinc-900 rounded-none' }"
+        >
+          Frontend Developer
+        </UBadge>
+      </div>
+    </template>
+  </UPageHero>
   <UContainer :ui="{ base: 'max-w-lg py-10' }">
     <div class="space-y-4">
       <section>
-        <h1>James Wang</h1>
         <article class="text-neutral-500 space-y-2 mt-2">
           <p class="text-neutral-900">嗨！我是 James，現居台北，前端工程師。</p>
           <p>
@@ -49,7 +74,7 @@ useHead({
               <ULink to="https://github.com/jamespig" target="_blank">
                 <UBadge
                   icon="i-lucide-github"
-                  :ui="{ base: 'bg-black text-white rounded-none' }"
+                  :ui="{ base: 'bg-zinc-900 text-white rounded-none' }"
                 >
                   GitHub
                 </UBadge>
@@ -60,7 +85,7 @@ useHead({
                 <UBadge
                   icon="i-lucide-mail"
                   variant="subtle"
-                  :ui="{ base: 'bg-white text-red-500 rounded-none' }"
+                  :ui="{ base: 'bg-white text-primary-700 rounded-none' }"
                 >
                   Email
                 </UBadge>
@@ -78,7 +103,7 @@ useHead({
                 <UBadge
                   icon="i-lucide-file-text"
                   variant="soft"
-                  :ui="{ base: 'bg-primary text-warning-300 rounded-none' }"
+                  :ui="{ base: 'bg-secondary-400 text-zinc-900 rounded-none' }"
                 >
                   Resume
                 </UBadge>

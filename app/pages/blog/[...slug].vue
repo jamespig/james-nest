@@ -18,9 +18,15 @@ useSeoMeta({
   // Open Graph
   ogTitle: () => blog.value?.title,
   ogDescription: () => blog.value?.description,
-  ogImage: () => blog.value?.ogImage.url,
+  ogImage: () =>
+    blog.value?.ogImage.url
+      ? blog.value?.ogImage.url
+      : "https://image.jamespig.com/jamespig.jpeg",
   // Twitter
-  twitterImage: () => blog.value?.ogImage.url,
+  twitterImage: () =>
+    blog.value?.ogImage.url
+      ? blog.value?.ogImage.url
+      : "https://image.jamespig.com/jamespig.jpeg",
   twitterCard: "summary_large_image",
 });
 useHead({

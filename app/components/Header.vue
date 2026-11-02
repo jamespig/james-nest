@@ -22,7 +22,7 @@ watch(() => route.fullPath, closeMenu);
 <template>
   <header
     @keydown.esc="onEscape"
-    class="sticky top-0 z-20 bg-orange-500 sm:relative"
+    class="sticky top-0 z-20 bg-black sm:relative"
   >
     <div
       class="relative z-10 grid h-18 grid-cols-[1fr_auto_1fr] items-center sm:h-20"
@@ -93,7 +93,7 @@ watch(() => route.fullPath, closeMenu);
         v-show="isMenuOpen"
         id="mobile-navigation"
         aria-label="Mobile navigation"
-        class="fixed inset-x-0 top-18 bottom-0 flex flex-col overflow-y-auto overscroll-contain bg-white [clip-path:inset(0_0_0_0)] sm:hidden"
+        class="fixed inset-x-0 top-18 bottom-0 flex flex-col overflow-y-auto overscroll-contain bg-black [clip-path:inset(0_0_0_0)] sm:hidden"
       >
         <NuxtLink
           to="/blog/"

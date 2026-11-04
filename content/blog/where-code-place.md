@@ -10,7 +10,7 @@ sitemap:
   lastmod: 2026-08-20
 schemaOrg:
   - "@type": TechArticle
-headline: "前端架構設計"
+headline: "Feature-based"
 author:
   "@type": Person
   name: "Jamespig"

@@ -1,7 +1,11 @@
 <script setup lang="ts">
 import { withTrailingSlash } from "ufo";
+import type { BlogCategory } from "~/data/blogCategories";
 
 const { data: posts } = await useBlogPosts();
+const categoryColors: Record<BlogCategory, string> = {
+  Frontend: "bg-lime-300",
+};
 
 const postUrl = (path: string) => withTrailingSlash(path);
 
@@ -24,10 +28,18 @@ useHead({
         :key="post.path"
         :title="post.title"
         :description="post.description"
+        :aria-label="`${post.category}：${post.title}`"
         :to="postUrl(post.path)"
         :date="new Date(post.date)"
-        variant="ghost"
+        variant="naked"
         orientation="vertical"
+        :ui="{
+          root: ['rounded-none', categoryColors[post.category]],
+          body: 'p-5 sm:p-6',
+          title: 'text-zinc-950',
+          description: 'text-zinc-800',
+          date: 'text-zinc-700',
+        }"
       />
     </UBlogPosts>
     <div v-else>

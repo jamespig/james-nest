@@ -4,6 +4,7 @@ import { defineSitemapSchema } from "@nuxtjs/sitemap/content";
 import { defineOgImageSchema } from "nuxt-og-image/content";
 import { defineSchemaOrgSchema } from "nuxt-schema-org/content";
 import { z } from "zod";
+import { blogCategories } from "./app/data/blogCategories";
 
 export default defineContentConfig({
   collections: {
@@ -12,6 +13,7 @@ export default defineContentConfig({
       source: "**/*.md",
       schema: z.object({
         date: z.string(),
+        category: z.enum(blogCategories),
         robots: defineRobotsSchema(),
         sitemap: defineSitemapSchema(),
         ogImage: defineOgImageSchema(),

@@ -10,7 +10,7 @@ useHead({
     class="flex min-h-[calc(100dvh-var(--ui-header-height))] flex-col sm:flex-row"
   >
     <div
-      class="flex min-h-18 shrink-0 items-center bg-violet-700 px-4 py-4 sm:w-36 sm:items-start sm:px-5 sm:py-8"
+      class="flex min-h-18 shrink-0 items-center bg-violet-700 px-4 py-4 sm:w-72 sm:items-start sm:px-5 sm:py-8"
     >
       <div
         class="flex flex-wrap items-baseline gap-x-3 gap-y-1 tracking-wide sm:flex-col sm:gap-y-2"
@@ -59,10 +59,10 @@ useHead({
       </div>
     </div>
     <aside
-      class="shrink-0 bg-violet-700 px-4 py-5 text-white sm:w-36 sm:px-5 sm:py-8"
+      class="shrink-0 bg-violet-700 px-4 py-5 text-white sm:w-72 sm:px-5 sm:py-8"
       aria-label="Contact Information"
     >
-      <div class="space-y-6">
+      <div class="space-y-2">
         <section>
           <h2 class="font-bold tracking-wide text-lime-300">Contact Me</h2>
           <nav aria-label="contact" class="mt-2">

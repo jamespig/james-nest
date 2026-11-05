@@ -1,3 +1,3 @@
-export const blogCategories = ["Frontend"] as const;
+export const blogCategories = ["Frontend", "UI/UX"] as const;
 
 export type BlogCategory = (typeof blogCategories)[number];

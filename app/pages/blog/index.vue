@@ -5,6 +5,7 @@ import type { BlogCategory } from "~/data/blogCategories";
 const { data: posts } = await useBlogPosts();
 const categoryColors: Record<BlogCategory, string> = {
   Frontend: "bg-lime-300",
+  "UI/UX": "bg-violet-300",
 };
 
 const postUrl = (path: string) => withTrailingSlash(path);

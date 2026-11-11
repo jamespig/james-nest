@@ -8,6 +8,11 @@ definePageMeta({
 const route = useRoute();
 const site = useSiteConfig();
 const canonicalPath = computed(() => withTrailingSlash(route.path));
+const backToBlog = computed(() =>
+  route.path.startsWith("/blog/ai-generated/")
+    ? "/blog/?source=ai-generated"
+    : "/blog/",
+);
 const { data: blog } = await useAsyncData(`blog-${route.path}`, () =>
   queryCollection("content").path(route.path).first(),
 );
@@ -46,7 +51,7 @@ useHead({
     <template #left>
       <div class="space-y-4">
         <UButton
-          to="/blog/"
+          :to="backToBlog"
           icon="i-lucide-arrow-left-to-line"
           label="back to blog"
           variant="ghost"
@@ -68,7 +73,7 @@ useHead({
         icon="i-lucide-terminal"
       />
       <UButton
-        to="/blog/"
+        :to="backToBlog"
         icon="i-lucide-arrow-left-to-line"
         label="back to blog"
         variant="ghost"

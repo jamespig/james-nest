@@ -3,12 +3,16 @@ import { withTrailingSlash } from "ufo";
 import type { BlogCategory } from "~/data/blogCategories";
 
 const { data: posts } = await useBlogPosts();
-const selectedSource = ref<"written-by-myself" | "ai-generated">(
-  "written-by-myself",
+const route = useRoute();
+const selectedSource = computed(() =>
+  route.query.source === "ai-generated"
+    ? "ai-generated"
+    : "written-by-myself",
 );
 const postGroups = computed(() => [
   {
     id: "written-by-myself" as const,
+    path: "/blog/",
     title: "Written by Myself",
     posts: (posts.value ?? []).filter(
       (post) => !post.path.startsWith("/blog/ai-generated/"),
@@ -16,6 +20,7 @@ const postGroups = computed(() => [
   },
   {
     id: "ai-generated" as const,
+    path: "/blog/?source=ai-generated",
     title: "AI-generated",
     posts: (posts.value ?? []).filter((post) =>
       post.path.startsWith("/blog/ai-generated/"),
@@ -41,21 +46,20 @@ useHead({
     class="flex min-h-[calc(100dvh-var(--ui-header-height))] flex-col sm:flex-row"
   >
     <nav class="flex sm:flex-col sm:items-end" aria-label="Article source tabs">
-      <button
+      <NuxtLink
         v-for="group in postGroups"
         :key="group.id"
-        type="button"
-        :aria-pressed="selectedSource === group.id"
+        :to="group.path"
+        :aria-current="selectedSource === group.id ? 'page' : undefined"
         :class="[
           'inline-flex h-18 items-center justify-center px-5 text-base font-semibold sm:h-40 sm:w-18 sm:px-3 sm:py-5 sm:[writing-mode:vertical-rl]',
           selectedSource === group.id
             ? 'bg-black text-lime-300'
             : 'bg-violet-700 text-white hover:bg-violet-800 hover:cursor-pointer transition-colors',
         ]"
-        @click="selectedSource = group.id"
       >
         {{ group.title }}
-      </button>
+      </NuxtLink>
     </nav>
     <main class="min-w-0 flex-1 bg-black px-4 py-10 text-zinc-200 sm:px-10">
       <div v-if="posts?.length" class="mx-auto w-full max-w-lg">

@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
+@plugin "tailwindcss-pattern";
 
 @theme static {
   --color-hero-surface: #000;

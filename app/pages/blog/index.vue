@@ -5,9 +5,7 @@ import type { BlogCategory } from "~/data/blogCategories";
 const { data: posts } = await useBlogPosts();
 const route = useRoute();
 const selectedSource = computed(() =>
-  route.query.source === "ai-generated"
-    ? "ai-generated"
-    : "written-by-myself",
+  route.query.source === "ai-generated" ? "ai-generated" : "written-by-myself",
 );
 const postGroups = computed(() => [
   {
@@ -68,9 +66,6 @@ useHead({
           v-show="selectedSource === group.id"
           :key="group.id"
         >
-          <h2 class="mb-6 text-2xl font-semibold text-white">
-            {{ group.title }}
-          </h2>
           <UBlogPosts
             v-if="group.posts.length"
             orientation="vertical"

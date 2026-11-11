@@ -23,6 +23,7 @@
     "zod": "^4.4.3"
   },
   "devDependencies": {
-    "nuxt-og-image": "^6.3.3"
+    "nuxt-og-image": "^6.3.3",
+    "tailwindcss-pattern": "^0.1.0"
   }
 }

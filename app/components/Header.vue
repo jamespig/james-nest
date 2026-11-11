@@ -93,7 +93,7 @@ watch(() => route.fullPath, closeMenu);
         v-show="isMenuOpen"
         id="mobile-navigation"
         aria-label="Mobile navigation"
-        class="fixed inset-x-0 top-18 bottom-0 flex flex-col overflow-y-auto overscroll-contain bg-black [clip-path:inset(0_0_0_0)] sm:hidden"
+        class="absolute inset-x-0 top-full flex h-[calc(100dvh-var(--ui-header-height))] flex-col overflow-y-auto overscroll-contain bg-black [clip-path:inset(0_0_0_0)] sm:hidden"
       >
         <NuxtLink
           to="/blog/"

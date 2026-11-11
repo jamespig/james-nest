@@ -22,7 +22,7 @@ watch(() => route.fullPath, closeMenu);
 <template>
   <header
     @keydown.esc="onEscape"
-    class="sticky top-0 z-20 bg-black sm:relative"
+    class="sticky top-0 z-20 bg-black/50 backdrop-blur-sm"
   >
     <div
       class="relative z-10 grid h-18 grid-cols-[1fr_auto_1fr] items-center sm:h-20"

@@ -1,0 +1,9 @@
+{
+  "name": "james-nest-ssr-preview-test",
+  "main": "worker/index.mjs",
+  "compatibility_date": "2026-11-18",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "assets": { "directory": ".output/public", "binding": "ASSETS" },
+  "d1_databases": [{ "binding": "DB", "database_name": "james-nest-ssr-preview-test", "database_id": "33fd5e21-54e0-4440-8e49-c0c49ae91145" }]
+}

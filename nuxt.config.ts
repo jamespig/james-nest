@@ -28,6 +28,8 @@ export default defineNuxtConfig({
     domains: ["image.jamespig.com"],
   },
   routeRules: {
+    "/worker-ssr-check": { prerender: false },
+    "/api/worker-check": { prerender: false },
     "/blog": { prerender: true },
     "/blog/**": { prerender: true },
   },
@@ -39,6 +41,7 @@ export default defineNuxtConfig({
   nitro: {
     prerender: {
       crawlLinks: true,
+      ignore: ["/worker-ssr-check", "/api/worker-check"],
       routes: ["/blog"],
     },
   },

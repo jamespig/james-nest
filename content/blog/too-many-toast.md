@@ -1,6 +1,6 @@
 ---
 title: "API 發生錯誤時該怎麼顯示提示？"
-description: "思考多個 API 錯誤提示的分類、分組與優先度。"
+description: "Workers 同步驗證 JAM19 TEST 20261130"
 date: 2026-11-05
 category: "UI/UX"
 tags: ["API", "錯誤處理", "UX", "Toast"]
@@ -18,6 +18,8 @@ schemaOrg:
 ---
 
 討論的專案是使用 toast 做 API 錯誤提示，所以討論範圍都會聚焦在顯示多個 toast 是否是好的？如何管理 toast？暫不思考使用 toast 是不是正確的。
+Workers 同步驗證 JAM19 TEST 20261130
+
 ## 前言
 「希望在載入畫面時，假如同時有多支 API 出現錯誤，可以只顯示一個錯誤訊息就好。」
 這是某位主管在例行會議上希望前端做到這件事情。

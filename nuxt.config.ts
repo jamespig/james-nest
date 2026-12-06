@@ -8,6 +8,7 @@ export default defineNuxtConfig({
     "@nuxt/image",
     "@nuxtjs/seo",
     "@nuxt/content",
+    "nitro-cloudflare-dev"
   ],
   ui: {
     colorMode: false,
@@ -40,6 +41,22 @@ export default defineNuxtConfig({
     prerender: {
       crawlLinks: true,
       routes: ["/blog"],
+    },
+    preset: "cloudflare_module",
+    cloudflare: {
+      deployConfig: true,
+
+      wrangler: {
+        d1_databases: [
+          {
+            binding: 'DB',
+            database_name: 'jamespig_articles',
+            database_id: '64d3d916-1a6f-4de8-8231-16d74da952f4'
+          }
+        ]
+      },
+
+      nodeCompat: true
     },
   },
   vite: {

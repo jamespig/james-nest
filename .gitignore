@@ -5,3 +5,9 @@ node_modules
 .env
 dist
 .colour-science/
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+!.env.example

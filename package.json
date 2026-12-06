@@ -6,8 +6,10 @@
     "build": "nuxt build",
     "dev": "nuxt dev",
     "generate": "nuxt generate",
-    "preview": "nuxt preview",
-    "postinstall": "nuxt prepare"
+    "preview": "npm run build && wrangler dev",
+    "postinstall": "nuxt prepare",
+    "deploy": "npm run build && wrangler deploy",
+    "cf-typegen": "wrangler types"
   },
   "dependencies": {
     "@nuxt/content": "^3.13.0",
@@ -23,7 +25,9 @@
     "zod": "^4.4.3"
   },
   "devDependencies": {
+    "nitro-cloudflare-dev": "^0.2.2",
     "nuxt-og-image": "^6.3.3",
-    "tailwindcss-pattern": "^0.1.0"
+    "tailwindcss-pattern": "^0.1.0",
+    "wrangler": "^4.171.0"
   }
 }

@@ -15,7 +15,7 @@ useHead({
       <div
         class="flex flex-wrap items-baseline gap-x-3 gap-y-1 tracking-wide sm:flex-col sm:gap-y-2"
       >
-        <h2 class="w-full text-lime-300 sm:w-auto">JAMES WANG</h2>
+        <h2 class="w-full font-extrabold text-lime-300 sm:w-auto">JAMES WANG</h2>
         <span class="whitespace-wraping text-xs font-bold text-white">FRONTEND ENGINEER</span>
         <span class="whitespace-nowrap text-xs font-bold text-white">TAIPEI, TAIWAN</span>
       </div>
@@ -64,7 +64,7 @@ useHead({
     >
       <div class="space-y-2">
         <section>
-          <h2 class="font-bold tracking-wide text-lime-300">Contact Me</h2>
+          <h2 class="font-extrabold tracking-wide text-lime-300">Contact Me</h2>
           <nav aria-label="contact" class="mt-2">
             <ul class="flex flex-wrap justify-start gap-1" role="list">
               <li>
@@ -92,7 +92,7 @@ useHead({
           </nav>
         </section>
         <section>
-          <h2 class="font-bold tracking-wide text-lime-300">Assets</h2>
+          <h2 class="font-extrabold tracking-wide text-lime-300">Assets</h2>
           <nav aria-label="assets" class="mt-2">
             <ul class="flex flex-wrap justify-start gap-1" role="list">
               <li>

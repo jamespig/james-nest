@@ -50,7 +50,7 @@ watch(() => route.fullPath, closeMenu);
       >
         <NuxtLink
           to="/blog/"
-          class="inline-flex h-full w-36 items-center justify-center bg-violet-700 text-xl font-bold text-white transition-colors duration-150 hover:bg-violet-800 focus-visible:outline-3 focus-visible:outline-lime-400 focus-visible:outline-offset-[-4px]"
+          class="inline-flex h-full w-36 items-center justify-center bg-violet-700 text-xl font-extrabold text-white transition-colors duration-150 hover:bg-violet-800 focus-visible:outline-3 focus-visible:outline-lime-400 focus-visible:outline-offset-[-4px]"
           :aria-current="isBlog ? 'page' : undefined"
         >
           Blog

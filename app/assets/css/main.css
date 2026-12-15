@@ -1,9 +1,11 @@
+@import "allo-font/friendly";
 @import "tailwindcss";
 @import "@nuxt/ui";
 @plugin "tailwindcss-pattern";
 
 @theme static {
   --color-hero-surface: #000;
+  --font-sans: "Allo", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
 }
 
 @layer theme {
@@ -39,7 +41,7 @@
   }
 
   body {
-    @apply bg-black text-zinc-200;
+    @apply bg-black font-sans text-zinc-200;
   }
 
   h1 {

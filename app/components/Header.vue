@@ -4,6 +4,7 @@ const isMenuOpen = ref(false);
 const menuButton = useTemplateRef<HTMLButtonElement>("menuButton");
 
 const isBlog = computed(() => route.path.startsWith("/blog"));
+const isGallery = computed(() => route.path.startsWith("/gallery"));
 
 const closeMenu = () => {
   isMenuOpen.value = false;
@@ -55,6 +56,13 @@ watch(() => route.fullPath, closeMenu);
         >
           Blog
         </NuxtLink>
+        <NuxtLink
+          to="/gallery/"
+          class="inline-flex h-full w-36 items-center justify-center bg-orange-700 text-xl font-extrabold text-white transition-colors duration-150 hover:bg-orange-800 focus-visible:outline-3 focus-visible:outline-lime-400 focus-visible:outline-offset-[-4px]"
+          :aria-current="isGallery ? 'page' : undefined"
+        >
+          Gallery
+        </NuxtLink>
       </nav>
 
       <button
@@ -102,6 +110,14 @@ watch(() => route.fullPath, closeMenu);
           @click="closeMenu"
         >
           Blog
+        </NuxtLink>
+        <NuxtLink
+          to="/gallery/"
+          class="flex h-18 w-full shrink-0 items-center justify-center bg-orange-700 text-3xl font-extrabold text-white transition-colors duration-150 focus-visible:outline-3 focus-visible:outline-lime-400 focus-visible:outline-offset-[-4px] active:bg-orange-800"
+          :aria-current="isGallery ? 'page' : undefined"
+          @click="closeMenu"
+        >
+          Gallery
         </NuxtLink>
       </nav>
     </Transition>

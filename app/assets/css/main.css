@@ -1,68 +1,50 @@
-@import "allo-font/friendly";
+@import url("https://fonts.googleapis.com/css2?family=Rubik:wght@300..900&display=swap");
+@import "@fontsource/patrick-hand/latin-400.css";
 @import "tailwindcss";
 @import "@nuxt/ui";
+@import "./identity.css";
 @plugin "tailwindcss-pattern";
 
 @theme static {
-  --color-hero-surface: #000;
-  --font-sans: "Allo", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --font-sans: "Rubik", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --font-hand: "Patrick Hand", var(--font-sans);
 }
 
-@layer theme {
-  :root {
-    --ui-header-height: 4.5rem;
-    --ui-bg: #000;
-    --ui-bg-muted: #09090b;
-    --ui-bg-elevated: #18181b;
-    --ui-bg-accented: #27272a;
-    --ui-bg-inverted: #fff;
-    --ui-text-dimmed: var(--ui-color-neutral-500);
-    --ui-text-muted: var(--ui-color-neutral-400);
-    --ui-text-toned: var(--ui-color-neutral-300);
-    --ui-text: var(--ui-color-neutral-200);
-    --ui-text-highlighted: #fff;
-    --ui-text-inverted: #18181b;
-    --ui-border: var(--ui-color-neutral-800);
-    --ui-border-muted: var(--ui-color-neutral-700);
-    --ui-border-accented: var(--ui-color-neutral-700);
-    --ui-border-inverted: #fff;
-  }
+:root {
+  color-scheme: light;
+  background-color: var(--jp-surface);
+  --ui-header-height: 4.5rem;
+  --ui-radius: 0rem;
+  --ui-primary: var(--jp-action);
+  --ui-secondary: var(--jp-annotation);
+  --ui-bg: var(--jp-surface);
+  --ui-bg-muted: var(--jp-surface-subtle);
+  --ui-bg-elevated: var(--jp-surface-raised);
+  --ui-bg-accented: var(--jp-border-subtle);
+  --ui-bg-inverted: var(--jp-text);
+  --ui-text-dimmed: var(--jp-text-secondary);
+  --ui-text-muted: var(--jp-text-secondary);
+  --ui-text-toned: var(--jp-text-secondary);
+  --ui-text: var(--jp-text);
+  --ui-text-highlighted: var(--jp-text);
+  --ui-text-inverted: var(--jp-surface);
+  --ui-border: var(--jp-border-subtle);
+  --ui-border-muted: var(--jp-border-subtle);
+  --ui-border-accented: var(--jp-border-strong);
+  --ui-border-inverted: var(--jp-text);
+  scroll-padding-top: calc(var(--ui-header-height) + 1rem);
+}
 
-  @media (min-width: 40rem) {
-    :root {
-      --ui-header-height: 5rem;
-    }
-  }
+@media (min-width: 40rem) {
+  :root { --ui-header-height: 5rem; }
 }
 
 @layer base {
-  :root {
-    color-scheme: dark;
-  }
-
-  body {
-    @apply bg-black font-sans text-zinc-200;
-  }
-
-  h1 {
-    color: var(--ui-color-primary-300);
-    @apply text-3xl font-extrabold;
-  }
-
-  h2 {
-    color: var(--ui-color-primary-300);
-    @apply text-2xl font-bold;
-  }
-
-  p {
-    @apply text-sm font-medium leading-relaxed tracking-tight;
-  }
-
-  ::selection {
-    @apply bg-secondary-200 text-zinc-900;
-  }
-
-  mark {
-    @apply bg-secondary-200 text-zinc-900 px-1;
-  }
+  body { @apply bg-default font-sans text-default; }
+  h1 { @apply text-3xl font-extrabold text-primary; }
+  h2 { @apply text-2xl font-bold text-primary; }
+  p { @apply text-sm font-normal leading-relaxed tracking-tight; }
+  ::selection { background: var(--jp-blue-200); color: var(--jp-brand-ink); }
+  mark { @apply px-1; background: var(--jp-red-100); color: var(--jp-brand-ink); box-decoration-break: clone; }
+  :focus-visible { outline: 3px solid var(--jp-focus); outline-offset: 3px; }
 }

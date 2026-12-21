@@ -6,112 +6,102 @@ useHead({
 </script>
 
 <template>
-  <div
-    class="flex min-h-[calc(100dvh-var(--ui-header-height))] flex-col sm:flex-row"
-  >
+  <div class="flex min-h-[calc(100dvh-var(--ui-header-height))] flex-col">
     <div
-      class="flex min-h-18 shrink-0 items-center bg-violet-700 px-4 py-4 sm:w-72 sm:items-start sm:px-5 sm:py-8"
+      class="flex min-w-0 flex-1 items-center justify-center bg-default px-4 text-default"
     >
       <div
-        class="flex flex-wrap items-baseline gap-x-3 gap-y-1 tracking-wide sm:flex-col sm:gap-y-2"
+        class="self-portrait relative isolate flex min-h-32 w-full max-w-2xl items-center overflow-hidden sm:min-h-56"
       >
-        <h2 class="w-full font-extrabold text-lime-300 sm:w-auto">JAMES WANG</h2>
-        <span class="whitespace-wraping text-xs font-bold text-white">FRONTEND ENGINEER</span>
-        <span class="whitespace-nowrap text-xs font-bold text-white">TAIPEI, TAIWAN</span>
+        <NuxtImg
+          src="https://image.jamespig.com/9A5C5A52-2DF1-410A-87C6-8CED809398B8.png"
+          referrerpolicy="no-referrer"
+          alt="Self Portrait"
+          class="absolute inset-0 size-full object-cover object-[center_52%]"
+        />
+        <h2
+          class="relative z-10 w-full bottom-6 text-center text-[30cqi] leading-none font-hand font-bold tracking-wider text-primary"
+        >
+          James Wang
+        </h2>
       </div>
     </div>
-    <div
-      class="flex min-w-0 flex-1 items-start justify-center bg-black px-4 py-10 text-zinc-200 sm:px-10"
+    <UPageHero
+      class="socrates-hero"
+      :ui="{
+        container: 'relative z-10',
+        title: 'font-bold',
+        description: 'font-hand text-secondary',
+      }"
     >
-      <div class="w-full max-w-lg space-y-4 text-start">
-        <section>
-          <article class="mt-2 space-y-2 text-zinc-200">
-            <p>
-              目前專注於探索
-              <mark class="font-bold box-decoration-clone"
-                >前端架構、功能設計、產品思維</mark
-              >。
-            </p>
-            <p>
-              我喜歡在專案初期一起釐清需求、挑戰假設，
-              <mark class="font-bold box-decoration-clone"
-                >思考一個產品到底要解決什麼問題</mark
-              >，以及怎麼用穩定、可維護的方式把它做出來。
-            </p>
-            <p>
-              習慣反思，也常提醒自己回到
-              <mark class="font-bold box-decoration-clone">第一性原則</mark>
-              來看待問題。很多事情對我來說
-              <mark class="font-bold box-decoration-clone"
-                >不一定只有絕對的對與錯</mark
-              >
-              ，而是會隨著情境、立場與目標產生不同解讀。
-            </p>
-            <p>
-              我喜歡
-              <mark class="font-bold box-decoration-clone"
-                >透過多方視角去理解一件事</mark
-              >
-              ，讓它從原本單一的結論，慢慢變得更立體。這也是我整理想法、持續學習，並找到成長空間的方式。
-            </p>
-          </article>
-        </section>
-      </div>
-    </div>
-    <aside
-      class="shrink-0 bg-violet-700 px-4 py-5 text-white sm:w-72 sm:px-5 sm:py-8"
-      aria-label="Contact Information"
-    >
-      <div class="space-y-2">
-        <section>
-          <h2 class="font-extrabold tracking-wide text-lime-300">Contact Me</h2>
-          <nav aria-label="contact" class="mt-2">
-            <ul class="flex flex-wrap justify-start gap-1" role="list">
-              <li>
-                <ULink to="https://github.com/jamespig" target="_blank">
-                  <UBadge
-                    icon="i-lucide-github"
-                    :ui="{ base: 'bg-zinc-900 text-white rounded-none' }"
-                  >
-                    GitHub
-                  </UBadge>
-                </ULink>
-              </li>
-              <li>
-                <ULink to="mailto:james7766646@gmail.com">
-                  <UBadge
-                    icon="i-lucide-mail"
-                    variant="subtle"
-                    :ui="{ base: 'bg-white text-rose-500 rounded-none' }"
-                  >
-                    Email
-                  </UBadge>
-                </ULink>
-              </li>
-            </ul>
-          </nav>
-        </section>
-        <section>
-          <h2 class="font-extrabold tracking-wide text-lime-300">Assets</h2>
-          <nav aria-label="assets" class="mt-2">
-            <ul class="flex flex-wrap justify-start gap-1" role="list">
-              <li>
-                <ULink to="/doc/James_Wang_resume.pdf" target="_blank">
-                  <UBadge
-                    icon="i-lucide-file-text"
-                    variant="soft"
-                    :ui="{
-                      base: 'bg-secondary-400 text-zinc-900 rounded-none',
-                    }"
-                  >
-                    Resume
-                  </UBadge>
-                </ULink>
-              </li>
-            </ul>
-          </nav>
-        </section>
-      </div>
-    </aside>
+      <template #title>
+        The unexamined life<br />
+        is not worth living
+      </template>
+      <template #description>
+        <span> recorded in Plato's Apology (38a5–6) by Socrates </span>
+      </template>
+    </UPageHero>
   </div>
 </template>
+
+<style scoped>
+.self-portrait {
+  container-type: inline-size;
+}
+
+.self-portrait::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+}
+
+.socrates-hero {
+  position: relative;
+  isolation: isolate;
+  --hero-red: var(--color-signal-600);
+  background-color: var(--hero-red);
+}
+
+.socrates-hero::before,
+.socrates-hero::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+}
+
+.socrates-hero::before {
+  background:
+    linear-gradient(
+      90deg,
+      var(--hero-red) 6%,
+      color-mix(in srgb, var(--hero-red) 96%, transparent) 42%,
+      color-mix(in srgb, var(--hero-red) 86%, transparent) 64%,
+      transparent 100%
+    ),
+    url("~/assets/images/La-Mort-de-Socrate.svg") left 49% / max(125%, 66rem)
+      auto no-repeat;
+}
+
+.socrates-hero::after {
+  opacity: 0.19;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath fill='%23808080' filter='url(%23grain)' d='M0 0h160v160H0z'/%3E%3C/svg%3E");
+}
+
+@media (max-width: 47.99rem) {
+  .socrates-hero {
+    overflow: clip;
+  }
+
+  .socrates-hero::before {
+    inset-block-start: 2rem;
+    min-height: calc(34rem * 888 / 1350);
+    background:
+      linear-gradient(180deg, var(--hero-red), transparent 6rem),
+      url("~/assets/images/La-Mort-de-Socrate.svg") 70% top / cover no-repeat;
+  }
+}
+</style>

@@ -26,9 +26,9 @@ const postGroups = computed(() => [
   },
 ]);
 const categoryColors: Record<BlogCategory, string> = {
-  Frontend: "bg-lime-300",
-  Backend: "bg-cyan-300",
-  "UI/UX": "bg-violet-300",
+  Frontend: "bg-signal-100",
+  Backend: "bg-ink-100",
+  "UI/UX": "bg-paper-200",
 };
 
 const postUrl = (path: string) => withTrailingSlash(path);
@@ -52,14 +52,14 @@ useHead({
         :class="[
           'inline-flex h-18 items-center justify-center px-5 text-base font-semibold sm:h-40 sm:w-18 sm:px-3 sm:py-5 sm:[writing-mode:vertical-rl]',
           selectedSource === group.id
-            ? 'bg-black text-lime-300'
-            : 'bg-violet-700 text-white hover:bg-violet-800 hover:cursor-pointer transition-colors',
+            ? 'bg-default text-secondary'
+            : 'bg-signal-600 text-white hover:bg-signal-700 hover:cursor-pointer transition-colors',
         ]"
       >
         {{ group.title }}
       </NuxtLink>
     </nav>
-    <main class="min-w-0 flex-1 bg-black px-4 py-10 text-zinc-200 sm:px-10">
+    <main class="min-w-0 flex-1 bg-default px-4 py-10 text-default sm:px-10">
       <div v-if="posts?.length" class="mx-auto w-full max-w-lg">
         <section
           v-for="group in postGroups"
@@ -84,9 +84,9 @@ useHead({
               :ui="{
                 root: ['rounded-none', categoryColors[post.category]],
                 body: 'p-5 sm:p-6',
-                title: 'text-zinc-950',
-                description: 'text-zinc-800',
-                date: 'text-zinc-700',
+                title: 'text-highlighted',
+                description: 'text-default',
+                date: 'text-muted',
               }"
             />
           </UBlogPosts>

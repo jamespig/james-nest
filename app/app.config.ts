@@ -1,24 +1,24 @@
 export default defineAppConfig({
   ui: {
     colors: {
-      primary: "violet",
-      secondary: "lime",
+      primary: "signal",
+      secondary: "ink",
       success: "green",
       info: "blue",
       warning: "yellow",
       error: "red",
-      neutral: "zinc",
+      neutral: "paper",
     },
     prose: {
       pre: {
         slots: {
-          base: "bg-zinc-900",
+          base: "bg-neutral-900 text-neutral-50",
         }
       },
       code: {
         variants: {
           color: {
-            neutral: "bg-zinc-800",
+            neutral: "bg-elevated",
           },
         },
       },

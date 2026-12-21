@@ -1,10 +1,8 @@
 <template>
   <Header />
-  <UMain class="min-h-[calc(100dvh-var(--ui-header-height))]">
-    <slot name="left" />
+  <main class="min-h-[calc(100dvh-var(--ui-header-height))]">
     <slot />
-    <slot name="right" />
-  </UMain>
+  </main>
 </template>
 
 <script setup lang="ts">

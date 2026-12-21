@@ -20,7 +20,7 @@ useHead({ title: "Gallery" });
 </script>
 
 <template>
-  <main class="mx-auto w-full max-w-6xl px-4 py-10 text-zinc-200 sm:px-10">
+  <main class="mx-auto w-full max-w-6xl px-4 py-10 text-default sm:px-10">
     <UScrollArea
       v-slot="{ item }"
       :items="illustrations"

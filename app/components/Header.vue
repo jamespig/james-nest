@@ -23,7 +23,7 @@ watch(() => route.fullPath, closeMenu);
 <template>
   <header
     @keydown.esc="onEscape"
-    class="sticky top-0 z-20 bg-black/50 backdrop-blur-sm"
+    class="sticky top-0 z-20 bg-default/50 backdrop-blur-sm"
   >
     <div
       class="relative z-10 grid h-18 grid-cols-[1fr_auto_1fr] items-center sm:h-20"
@@ -33,7 +33,7 @@ watch(() => route.fullPath, closeMenu);
       <NuxtLink
         to="/"
         aria-label="Home"
-        class="block w-[min(9.875rem,40vw)] focus-visible:outline-3 focus-visible:outline-violet-500 focus-visible:outline-offset-[-3px] sm:w-46"
+        class="block w-[min(9.875rem,40vw)] focus-visible:outline-3 focus-visible:outline-secondary focus-visible:outline-offset-[-3px] sm:w-46"
         @click="closeMenu"
       >
         <NuxtImg
@@ -51,14 +51,14 @@ watch(() => route.fullPath, closeMenu);
       >
         <NuxtLink
           to="/blog/"
-          class="inline-flex h-full w-36 items-center justify-center bg-violet-700 text-xl font-extrabold text-white transition-colors duration-150 hover:bg-violet-800 focus-visible:outline-3 focus-visible:outline-lime-400 focus-visible:outline-offset-[-4px]"
+          class="inline-flex h-full w-36 items-center justify-center bg-primary-600 text-lg font-bold text-neutral-50 transition-colors duration-150 hover:bg-primary-700 focus-visible:outline-3 focus-visible:outline-white focus-visible:outline-offset-[-4px]"
           :aria-current="isBlog ? 'page' : undefined"
         >
           Blog
         </NuxtLink>
         <NuxtLink
           to="/gallery/"
-          class="inline-flex h-full w-36 items-center justify-center bg-orange-700 text-xl font-extrabold text-white transition-colors duration-150 hover:bg-orange-800 focus-visible:outline-3 focus-visible:outline-lime-400 focus-visible:outline-offset-[-4px]"
+          class="inline-flex h-full w-36 items-center justify-center bg-primary-600 text-lg font-bold text-neutral-50 transition-colors duration-150 hover:bg-primary-700 focus-visible:outline-3 focus-visible:outline-white focus-visible:outline-offset-[-4px]"
           :aria-current="isGallery ? 'page' : undefined"
         >
           Gallery
@@ -68,7 +68,7 @@ watch(() => route.fullPath, closeMenu);
       <button
         ref="menuButton"
         type="button"
-        class="grid bg-violet-700 text-white size-18 touch-manipulation select-none justify-self-end place-items-center transition-colors duration-150 focus-visible:outline-3 focus-visible:outline-violet-500 focus-visible:outline-offset-[-4px] [-webkit-tap-highlight-color:transparent] sm:hidden"
+        class="grid bg-primary-600 text-neutral-50 size-18 touch-manipulation select-none justify-self-end place-items-center transition-colors duration-150 focus-visible:outline-3 focus-visible:outline-white focus-visible:outline-offset-[-4px] [-webkit-tap-highlight-color:transparent] sm:hidden"
         :aria-label="isMenuOpen ? 'Close menu' : 'Open menu'"
         :aria-expanded="isMenuOpen"
         aria-controls="mobile-navigation"
@@ -101,11 +101,11 @@ watch(() => route.fullPath, closeMenu);
         v-show="isMenuOpen"
         id="mobile-navigation"
         aria-label="Mobile navigation"
-        class="absolute inset-x-0 top-full flex h-[calc(100dvh-var(--ui-header-height))] flex-col overflow-y-auto overscroll-contain bg-black [clip-path:inset(0_0_0_0)] sm:hidden"
+        class="absolute inset-x-0 top-full flex h-[calc(100dvh-var(--ui-header-height))] flex-col overflow-y-auto overscroll-contain bg-primary-600 [clip-path:inset(0_0_0_0)] sm:hidden"
       >
         <NuxtLink
           to="/blog/"
-          class="flex h-18 w-full shrink-0 items-center justify-center bg-violet-700 text-3xl font-extrabold text-white transition-colors duration-150 focus-visible:outline-3 focus-visible:outline-lime-400 focus-visible:outline-offset-[-4px] active:bg-violet-800"
+          class="flex h-18 w-full shrink-0 pl-4 mb-1 items-center justify-start bg-primary-600 text-3xl font-bold text-neutral-50 shadow-lg transition-colors duration-150 focus-visible:outline-3 focus-visible:outline-white focus-visible:outline-offset-[-4px] active:bg-primary-700"
           :aria-current="isBlog ? 'page' : undefined"
           @click="closeMenu"
         >
@@ -113,7 +113,7 @@ watch(() => route.fullPath, closeMenu);
         </NuxtLink>
         <NuxtLink
           to="/gallery/"
-          class="flex h-18 w-full shrink-0 items-center justify-center bg-orange-700 text-3xl font-extrabold text-white transition-colors duration-150 focus-visible:outline-3 focus-visible:outline-lime-400 focus-visible:outline-offset-[-4px] active:bg-orange-800"
+          class="flex h-18 w-full shrink-0 pl-4 mb-1 items-center justify-start bg-primary-600 text-3xl font-bold text-neutral-50 shadow-lg transition-colors duration-150 focus-visible:outline-3 focus-visible:outline-white focus-visible:outline-offset-[-4px] active:bg-primary-700"
           :aria-current="isGallery ? 'page' : undefined"
           @click="closeMenu"
         >

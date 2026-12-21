@@ -12,9 +12,9 @@ useHead({
   title: "JamesPig",
   meta: [
     { name: "description", content: "記錄生活的地方。" },
-    { name: "theme-color", content: "#000000" },
+    { name: "theme-color", content: "#FAF8F6" },
   ],
-  link: [{ rel: "icon", type: "image/x-icon", href: "/favicon.svg" }],
+  link: [{ rel: "icon", type: "image/svg+xml", href: "/favicon.svg" }],
 });
 
 useSeoMeta({
@@ -28,13 +28,13 @@ useSeoMeta({
 onMounted(() => {
   let currentQuestionIndex = 0;
   const questionStyle =
-    "color: #fff; background-color: #7008e7; padding: 8px 12px; font-size: 14px; font-weight: bold;";
+    "color: #fff; background-color: #E10613; padding: 8px 12px; font-size: 14px; font-weight: bold;";
   const instructionStyle =
-    "color: #fff; background-color: #18181b; padding: 8px 12px; font-size: 12px;";
+    "color: #fff; background-color: #1C1C1C; padding: 8px 12px; font-size: 12px;";
   const successStyle =
-    "color: #18181b; background-color: #9ae600; padding: 8px 12px; font-family: monospace; font-size: 12px;";
+    "color: #1C1C1C; background-color: #C8DAFB; padding: 8px 12px; font-family: monospace; font-size: 12px;";
   const failureStyle =
-    "color: #fff; background-color: #18181b; padding: 8px 12px; font-family: monospace; font-size: 12px;";
+    "color: #fff; background-color: #1C1C1C; padding: 8px 12px; font-family: monospace; font-size: 12px;";
 
   const printQuestion = () => {
     const quiz = consoleQuizQuestions[currentQuestionIndex];

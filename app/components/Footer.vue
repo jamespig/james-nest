@@ -7,7 +7,9 @@ const links = [
 </script>
 
 <template>
-  <footer class="bg-[#d4c6b0] bg-[url('/vintage-newspaper.jpg')] bg-cover bg-center text-[#29231d]">
+  <footer
+    class="bg-[#d4c6b0] bg-[url('/vintage-newspaper.jpg')] bg-cover bg-center text-[#29231d]"
+  >
     <nav
       aria-label="履歷與聯絡方式"
       class="mx-auto flex flex-wrap justify-center gap-x-8 gap-y-1 px-4 pt-16 pb-2 font-hand md:gap-x-12 md:px-8 md:pt-24 lg:px-12"

@@ -10,6 +10,7 @@ export default defineNuxtConfig({
     "@nuxt/content",
     "nitro-cloudflare-dev"
   ],
+  ogImage: { zeroRuntime: true },
   ui: {
     colorMode: false,
     fonts: false,
@@ -18,7 +19,7 @@ export default defineNuxtConfig({
     build: {
       markdown: {
         highlight: {
-          theme: "github-dark",
+          theme: "github-light-default",
           langs: ["vue", "js", "ts", "html", "css", "json", "shell", "md", "yaml"],
         },
       },

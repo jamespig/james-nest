@@ -1,37 +1,43 @@
 <script setup lang="ts">
+import BlogCodeBlock from "~/components/BlogCodeBlock.vue";
 import { withTrailingSlash } from "ufo";
-
-definePageMeta({
-  layout: "blog",
-});
 
 const route = useRoute();
 const site = useSiteConfig();
+const dateFormat = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+});
 const canonicalPath = computed(() => withTrailingSlash(route.path));
 const backToBlog = computed(() =>
   route.path.startsWith("/blog/ai-generated/")
     ? "/blog/?source=ai-generated"
     : "/blog/",
 );
-const { data: blog } = await useAsyncData(`blog-${route.path}`, () =>
+const { data: blog, error } = await useAsyncData(`blog-${route.path}`, () =>
   queryCollection("content").path(route.path).first(),
 );
-useSchemaOrg(blog.value.schemaOrg || []);
+if (error.value) throw error.value;
+if (!blog.value) setResponseStatus(404, "Article not found");
+
+useSchemaOrg(blog.value?.schemaOrg || []);
+if (blog.value) {
+  const { title, category } = blog.value;
+  defineOgImage("Blog", { title, category }, {
+    width: 1200,
+    height: 630,
+    extension: "png",
+    alt: title,
+  });
+}
 useSeoMeta({
-  title: () => blog.value?.title,
+  title: () => blog.value?.title ?? "Article not found",
   description: () => blog.value?.description,
   // Open Graph
   ogTitle: () => blog.value?.title,
   ogDescription: () => blog.value?.description,
-  ogImage: () =>
-    blog.value?.ogImage.url
-      ? blog.value?.ogImage.url
-      : "https://image.jamespig.com/jamespig.jpeg",
-  // Twitter
-  twitterImage: () =>
-    blog.value?.ogImage.url
-      ? blog.value?.ogImage.url
-      : "https://image.jamespig.com/jamespig.jpeg",
   twitterCard: "summary_large_image",
 });
 useHead({
@@ -45,40 +51,46 @@ useHead({
 </script>
 
 <template>
-  <UPage v-if="blog">
-    <UPageHeader :title="blog.title" :description="blog.description" />
-
-    <template #left>
-      <div class="space-y-4">
-        <UButton
-          :to="backToBlog"
-          icon="i-lucide-arrow-left-to-line"
-          label="back to blog"
-          variant="ghost"
-          class="mt-4"
-        />
-        <UContentToc :links="blog.body.toc.links" />
+  <article v-if="blog" lang="zh-Hant" class="mx-auto max-w-[550px] text-sm leading-[23px]">
+    <header>
+      <div class="flex flex-wrap items-baseline justify-between gap-x-5 gap-y-1 leading-5">
+        <h1 class="min-w-0 text-sm leading-5 font-medium tracking-normal text-pretty wrap-anywhere">
+          {{ blog.title }}
+        </h1>
+        <time lang="en" :datetime="blog.date" class="text-muted tabular-nums">
+          {{ dateFormat.format(new Date(blog.date)) }}
+        </time>
       </div>
-    </template>
-
-    <UPageBody>
-      <ContentRenderer :value="blog" />
-    </UPageBody>
-  </UPage>
-  <template v-else class="py-20 text-center">
-    <UContainer :ui="{ base: 'max-w-lg py-10' }">
-      <UAlert
-        title="Not found anything..."
-        description="The content you are looking for is not found."
-        icon="i-lucide-terminal"
-      />
-      <UButton
-        :to="backToBlog"
-        icon="i-lucide-arrow-left-to-line"
-        label="back to blog"
-        variant="ghost"
-        class="mt-4"
-      />
-    </UContainer>
-  </template>
+      <p v-if="blog.description" class="mt-6 text-sm leading-[23px] text-pretty">
+        {{ blog.description }}
+      </p>
+      <span v-if="route.path.startsWith('/blog/ai-generated/')" class="mt-2 block text-[13px] text-muted">AI-generated</span>
+    </header>
+    <details v-if="blog.body.toc?.links.length" class="my-4 text-[13px] text-muted">
+      <summary class="w-fit cursor-pointer hover:text-default">On this page</summary>
+      <ul class="mt-3 space-y-2">
+        <li v-for="link in blog.body.toc.links" :key="link.id">
+          <NuxtLink :to="`#${link.id}`" class="text-muted hover:text-primary">{{ link.text }}</NuxtLink>
+          <ul v-if="link.children?.length" class="mt-2 space-y-2 pl-4">
+            <li v-for="child in link.children" :key="child.id">
+              <NuxtLink :to="`#${child.id}`" class="text-muted hover:text-primary">{{ child.text }}</NuxtLink>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </details>
+    <ContentRenderer
+      :value="blog"
+      :components="{ pre: BlogCodeBlock }"
+      class="min-w-0 wrap-anywhere"
+    />
+    <footer class="mt-16 flex flex-wrap items-center justify-between gap-x-4 border-t border-default pt-3 text-[13px] text-muted">
+      <NuxtLink :to="backToBlog" class="inline-flex min-h-11 items-center hover:text-primary">Back to Blog</NuxtLink>
+      <span>{{ blog.category }} · {{ route.path.startsWith("/blog/ai-generated/") ? "AI-generated" : "James Wang" }}</span>
+    </footer>
+  </article>
+  <section v-else class="py-20 text-center">
+    <h1>Article not found</h1>
+    <NuxtLink :to="backToBlog" class="mt-6 inline-block hover:text-secondary">Back to Blog</NuxtLink>
+  </section>
 </template>

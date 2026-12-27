@@ -8,7 +8,7 @@ const postGroups = computed(() => [
   {
     id: "written-by-myself" as const,
     path: "/blog/",
-    title: "Written by Myself",
+    title: "By James",
     posts: (posts.value ?? []).filter(
       (post) => !post.path.startsWith("/blog/ai-generated/"),
     ),
@@ -23,6 +23,10 @@ const postGroups = computed(() => [
   },
 ]);
 
+const visiblePosts = computed(() =>
+  postGroups.value.find((group) => group.id === selectedSource.value)?.posts ?? [],
+);
+
 useHead({
   title: "Blog",
   meta: [{ name: "referrer", content: "no-referrer" }],
@@ -30,71 +34,20 @@ useHead({
 </script>
 
 <template>
-  <div
-    class="flex min-h-[calc(100dvh-var(--ui-header-height))] flex-col bg-primary-600 sm:flex-row"
-  >
-    <nav class="flex sm:flex-col sm:items-end" aria-label="Article source tabs">
+  <section>
+    <h1>Blog</h1>
+    <nav aria-label="Article source" class="mt-5 mb-6 flex gap-5 text-sm">
       <NuxtLink
         v-for="group in postGroups"
         :key="group.id"
         :to="group.path"
         :aria-current="selectedSource === group.id ? 'page' : undefined"
-        :class="[
-          'inline-flex h-18 items-center justify-center px-5 text-base font-semibold sm:h-40 sm:w-18 sm:px-3 sm:py-5 sm:[writing-mode:vertical-rl]',
-          selectedSource === group.id
-            ? 'bg-primary-600 text-white'
-            : 'bg-white text-secondary transition-colors hover:bg-primary-50',
-        ]"
+        class="inline-flex min-h-11 items-center text-muted hover:text-default aria-[current=page]:font-medium aria-[current=page]:text-primary"
       >
         {{ group.title }}
       </NuxtLink>
     </nav>
-    <div class="min-w-0 flex-1 text-default">
-      <div v-if="posts?.length">
-        <section
-          v-for="group in postGroups"
-          v-show="selectedSource === group.id"
-          :key="group.id"
-        >
-          <ul
-            v-if="group.posts.length"
-            role="list"
-            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
-          >
-            <li v-for="post in group.posts" :key="post.path" class="grid">
-              <BlogArticleCard :post="post" class="grid min-w-0" />
-            </li>
-          </ul>
-          <div v-else class="px-4 py-10 sm:px-10">
-            <UAlert
-              title="Not found anything..."
-              description="No posts found in the blog."
-              icon="i-lucide-terminal"
-            />
-            <UButton
-              to="/"
-              icon="i-lucide-arrow-left-to-line"
-              label="back to home"
-              variant="ghost"
-              class="mt-4"
-            />
-          </div>
-        </section>
-      </div>
-      <div v-else class="px-4 py-10 sm:px-10">
-        <UAlert
-          title="Not found anything..."
-          description="No posts found in the blog."
-          icon="i-lucide-terminal"
-        />
-        <UButton
-          to="/"
-          icon="i-lucide-arrow-left-to-line"
-          label="back to home"
-          variant="ghost"
-          class="mt-4"
-        />
-      </div>
-    </div>
-  </div>
+    <BlogPostList v-if="visiblePosts.length" :posts="visiblePosts" show-description />
+    <p v-else class="text-muted">No posts yet.</p>
+  </section>
 </template>

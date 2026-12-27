@@ -20,26 +20,47 @@ useHead({ title: "Gallery" });
 </script>
 
 <template>
-  <main class="mx-auto w-full max-w-6xl px-4 py-10 text-default sm:px-10">
-    <UScrollArea
-      v-slot="{ item }"
-      :items="illustrations"
-      orientation="vertical"
-      aria-label="Gallery, scroll to view"
-      tabindex="0"
-      class="w-full p-4"
-      :ui="{ viewport: 'grid grid-cols-1 gap-4 sm:grid-cols-2' }"
-    >
-      <NuxtImg
-        :src="item.src"
-        :alt="item.alt"
-        :width="item.width"
-        :height="item.height"
-        loading="eager"
-        decoding="async"
-        referrerpolicy="no-referrer"
-        class="block aspect-square w-full object-cover"
-      />
-    </UScrollArea>
-  </main>
+  <section aria-labelledby="gallery-title">
+    <h1 id="gallery-title">Gallery</h1>
+    <div class="mt-10 grid items-start gap-10 sm:grid-cols-2 sm:gap-6">
+      <figure v-for="artwork in illustrations" :key="artwork.id">
+        <UModal
+          :title="artwork.alt"
+          :transition="false"
+          :ui="{
+            overlay: 'bg-black/85',
+            content: 'w-[min(90vw,calc(100dvh-7rem),886px)] max-w-none divide-y-0 rounded-none bg-transparent shadow-none ring-0',
+            header: 'min-h-11 justify-end p-0 sm:px-0',
+            wrapper: 'sr-only',
+            close: 'static size-11 justify-center text-white hover:bg-white/10 hover:text-white',
+            body: 'p-0 sm:p-0',
+          }"
+        >
+          <button
+            type="button"
+            :aria-label="`Enlarge ${artwork.alt}`"
+            class="block w-full cursor-zoom-in overflow-hidden rounded-lg"
+          >
+            <img
+              :src="artwork.src"
+              :alt="artwork.alt"
+              :width="artwork.width"
+              :height="artwork.height"
+              referrerpolicy="no-referrer"
+              class="aspect-square w-full object-cover"
+            />
+          </button>
+          <template #body>
+            <img
+              :src="artwork.src"
+              :alt="artwork.alt"
+              referrerpolicy="no-referrer"
+              class="aspect-square w-full object-contain"
+            />
+          </template>
+        </UModal>
+        <figcaption class="mt-3 text-sm text-muted">{{ artwork.alt }}</figcaption>
+      </figure>
+    </div>
+  </section>
 </template>

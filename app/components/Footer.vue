@@ -7,22 +7,17 @@ const links = [
 </script>
 
 <template>
-  <footer
-    class="bg-[#d4c6b0] bg-[url('/vintage-newspaper.jpg')] bg-cover bg-center text-[#29231d]"
-  >
-    <nav
-      aria-label="contact links"
-      class="mx-auto flex flex-wrap justify-center gap-x-8 gap-y-1 px-4 pt-16 pb-2 font-hand md:gap-x-12 md:px-8 md:pt-24 lg:px-12"
-    >
-      <a
-        v-for="link in links"
-        :key="link.href"
-        :href="link.href"
-        target="_blank"
-        class="inline-flex min-h-12 items-center text-base underline-offset-4 hover:underline focus-visible:underline focus-visible:outline-2 focus-visible:outline-offset-2 md:text-lg"
-      >
-        {{ link.label }}
-      </a>
-    </nav>
+  <footer class="mx-auto w-full max-w-2xl px-6 pb-8">
+    <div class="flex flex-wrap items-center justify-between gap-x-6 border-t border-default pt-4 text-sm text-muted">
+      <small class="text-sm">© {{ new Date().getFullYear() }} James Wang</small>
+      <nav aria-label="Contact" class="flex gap-5">
+        <a
+          v-for="link in links"
+          :key="link.href"
+          :href="link.href"
+          class="inline-flex min-h-11 items-center hover:text-default"
+        >{{ link.label }}</a>
+      </nav>
+    </div>
   </footer>
 </template>

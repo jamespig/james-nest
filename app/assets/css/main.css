@@ -10,7 +10,7 @@
   --motion-feedback: 150ms;
   --motion-enter: 250ms;
   --motion-exit: 180ms;
-  --font-sans: "Allo", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --font-sans: "Allo", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
   --font-hand: "Patrick Hand", var(--font-sans);
 }
 

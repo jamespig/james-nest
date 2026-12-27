@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { BlogCategoryImages, blogCategoryBackgrounds, type BlogCategory } from "~/data/blogCategories";
+import { BlogCategoryImages, blogCategoryOgBackgrounds, type BlogCategory } from "~/data/blogCategories";
 
 const props = defineProps<{ title: string; category: BlogCategory }>();
 const titleSize = computed(() => {
@@ -12,8 +12,8 @@ const titleSize = computed(() => {
 
 <template>
   <div
-    class="relative flex h-full w-full overflow-hidden text-[#1c1c1c]"
-    :class="blogCategoryBackgrounds[category]"
+    class="relative flex h-full w-full overflow-hidden font-sans text-[#1c1c1c]"
+    :class="blogCategoryOgBackgrounds[category]"
   >
     <img
       :src="BlogCategoryImages[category]"

@@ -4,12 +4,19 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   modules: [
     "@nuxt/ui",
+    "@nuxt/fonts",
     "nuxt-og-image",
     "@nuxt/image",
     "@nuxtjs/seo",
     "@nuxt/content",
     "nitro-cloudflare-dev"
   ],
+  fonts: {
+    families: [
+      { name: "Allo", src: "/fonts/AlloVariable.woff2", weight: "100 900", global: true },
+      { name: "Noto Sans TC", weights: [400, 700], global: true },
+    ],
+  },
   ogImage: { zeroRuntime: true },
   ui: {
     colorMode: false,

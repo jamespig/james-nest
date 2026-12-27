@@ -29,16 +29,16 @@ export type BlogCategory = (typeof blogCategories)[number];
 
 export type BlogCategoryImage = (typeof BlogCategoryImages)[keyof typeof BlogCategoryImages];
 
-export const blogCategoryBackgrounds = {
-  Frontend: "bg-signal-100",
-  Backend: "bg-ink-100",
-  "UI/UX": "bg-paper-200",
-  Product: "bg-signal-50",
-  Video: "bg-signal-200",
-  Reading: "bg-paper-100",
-  TCG: "bg-ink-200",
-  Anime: "bg-signal-300",
-  VideoGame: "bg-ink-300",
-  SystemDesign: "bg-ink-50",
-  Design: "bg-paper-50",
+export const blogCategoryOgBackgrounds = {
+  Frontend: "bg-[#FEE5E1]",
+  Backend: "bg-[#E2ECFD]",
+  "UI/UX": "bg-[#E3E1DE]",
+  Product: "bg-[#FFF4F2]",
+  Video: "bg-[#FDCCC4]",
+  Reading: "bg-[#F2F0EE]",
+  TCG: "bg-[#C8DAFB]",
+  Anime: "bg-[#FEA79B]",
+  VideoGame: "bg-[#A5C1F7]",
+  SystemDesign: "bg-[#F3F7FF]",
+  Design: "bg-[#FAF8F6]",
 } as const satisfies Record<BlogCategory, string>;

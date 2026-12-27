@@ -17,7 +17,6 @@ const titleSize = computed(() => {
   >
     <img
       :src="BlogCategoryImages[category]"
-      referrerpolicy="no-referrer"
       class="absolute bottom-0 right-[-90px] size-[780px]"
       alt=""
     />

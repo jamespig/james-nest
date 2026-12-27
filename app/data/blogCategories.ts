@@ -12,17 +12,17 @@ export const blogCategories = [
   "Design",
 ] as const;
 export const BlogCategoryImages = {
-  Frontend: "https://image.jamespig.com/cover-frontend.svg",
-  Backend: "https://image.jamespig.com/cover-backend.svg",
-  "UI/UX": "https://image.jamespig.com/cover-uiux.svg",
-  Product: "https://image.jamespig.com/cover-product.svg",
-  Video: "https://image.jamespig.com/cover-video.svg",
-  Reading: "https://image.jamespig.com/cover-reading.svg",
-  TCG: "https://image.jamespig.com/cover-tcg.svg",
-  Anime: "https://image.jamespig.com/cover-anime.svg",
-  VideoGame: "https://image.jamespig.com/cover-video-game.svg",
-  SystemDesign: "https://image.jamespig.com/cover-system-design.svg",
-  Design: "https://image.jamespig.com/cover-design.svg",
+  Frontend: "/images/preview/cover-frontend.svg",
+  Backend: "/images/preview/cover-backend.svg",
+  "UI/UX": "/images/preview/cover-uiux.svg",
+  Product: "/images/preview/cover-product.svg",
+  Video: "/images/preview/cover-film.svg",
+  Reading: "/images/preview/cover-reading.svg",
+  TCG: "/images/preview/cover-tcg.svg",
+  Anime: "/images/preview/cover-anime.svg",
+  VideoGame: "/images/preview/cover-video-game.svg",
+  SystemDesign: "/images/preview/cover-system-design.svg",
+  Design: "/images/preview/cover-design.svg",
 } as const;
 
 export type BlogCategory = (typeof blogCategories)[number];

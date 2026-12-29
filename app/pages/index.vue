@@ -32,23 +32,10 @@ useHead({
       <p
         class="col-span-full max-w-[48ch] text-[17px] leading-relaxed text-pretty text-muted sm:col-span-1"
       >
-        I’m a software engineer, designer, and thinker. I write about the
-        decisions I make while building software, especially the ones I end up
-        changing my mind about.
+        I’m a software engineer, designer, and thinker. <br />
+        I write about something that makes me interested, deep dive into it, and
+        share my thoughts.
       </p>
-    </section>
-
-    <section aria-labelledby="writing-heading">
-      <div class="mb-2 flex items-center justify-between">
-        <h2 id="writing-heading">Recent writing</h2>
-        <NuxtLink
-          to="/blog/"
-          class="inline-flex min-h-11 items-center text-sm text-muted hover:text-primary"
-        >
-          All posts
-        </NuxtLink>
-      </div>
-      <BlogPostList :posts="latestPosts ?? []" />
     </section>
 
     <figure
@@ -69,5 +56,18 @@ useHead({
         Socrates, in Plato’s <cite>Apology</cite> (38a)
       </figcaption>
     </figure>
+
+    <section aria-labelledby="writing-heading">
+      <div class="mb-2 flex items-center justify-between">
+        <h2 id="writing-heading">Recent writing</h2>
+        <NuxtLink
+          to="/blog/"
+          class="inline-flex min-h-11 items-center text-sm text-muted hover:text-primary"
+        >
+          All posts
+        </NuxtLink>
+      </div>
+      <BlogPostList :posts="latestPosts ?? []" />
+    </section>
   </div>
 </template>

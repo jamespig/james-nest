@@ -39,7 +39,7 @@ const links = [
 <template>
   <footer class="mx-auto w-full max-w-2xl px-6 pb-8">
     <div
-      class="relative flex flex-col gap-6 pt-7 sm:flex-row sm:items-end sm:justify-between"
+      class="relative flex flex-col gap-6 pt-2 sm:flex-row sm:items-end sm:justify-between"
     >
       <div
         id="montaigne-portrait"

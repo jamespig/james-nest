@@ -1,4 +1,8 @@
 <script setup lang="ts">
+import BlogPostList from "~/components/blog/BlogPostList.vue";
+import PageQuote from "~/components/shared/PageQuote.vue";
+import franklinPortrait from "~/assets/images/Benjamin-Franklin-Duplessis.jpg";
+
 const { data: posts } = await useBlogPosts();
 const route = useRoute();
 const selectedSource = computed(() =>
@@ -34,8 +38,18 @@ useHead({
 </script>
 
 <template>
-  <section>
-    <h1>Blog</h1>
+  <section aria-labelledby="blog-title">
+    <h1 id="blog-title" class="sr-only">Blog</h1>
+    <PageQuote
+      quote="Either write things worth reading, or do things worth the writing."
+      quote-lang="en"
+      author="Benjamin Franklin"
+      quote-source="https://usinfo.org/usia/usinfo.state.gov/usa/infousa/facts/loa/bf1738.htm"
+      :image="franklinPortrait"
+      artwork="Benjamin Franklin · Workshop of Duplessis · The Met"
+      artwork-source="https://www.metmuseum.org/art/collection/search/436238"
+      tone="ink"
+    />
     <nav aria-label="Article source" class="mt-5 mb-6 flex gap-5 text-sm">
       <NuxtLink
         v-for="group in postGroups"

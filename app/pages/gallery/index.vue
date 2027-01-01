@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import PageQuote from "~/components/shared/PageQuote.vue";
+import queenOfHearts from "~/assets/images/Queen-of-Hearts-Klee.jpg";
+
 const illustrations = [
   {
     id: 1,
@@ -21,7 +24,17 @@ useHead({ title: "Gallery" });
 
 <template>
   <section aria-labelledby="gallery-title">
-    <h1 id="gallery-title">Gallery</h1>
+    <h1 id="gallery-title" class="sr-only">Gallery</h1>
+    <PageQuote
+      quote="Kunst gibt nicht das Sichtbare wieder, sondern macht sichtbar."
+      quote-lang="de"
+      author="Paul Klee"
+      quote-source="https://de.wikisource.org/wiki/Seite:Schoepferische_Konfession_-_Paul_Klee.pdf/8"
+      :image="queenOfHearts"
+      artwork="Queen of Hearts (Herzdame), 1921 · National Gallery of Art"
+      artwork-source="https://www.nga.gov/artworks/53055-queen-hearts-herzdame"
+      tone="paper"
+    />
     <div class="mt-10 grid items-start gap-10 sm:grid-cols-2 sm:gap-6">
       <figure v-for="artwork in illustrations" :key="artwork.id">
         <UModal

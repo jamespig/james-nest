@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import BlogPostList from "~/components/blog/BlogPostList.vue";
+import PageQuote from "~/components/shared/PageQuote.vue";
 import painting from "~/assets/images/La-Mort-de-Socrate.svg?url";
 
 const { data: latestPosts } = await useAsyncData("home-latest-posts", () =>
@@ -38,24 +40,18 @@ useHead({
       </p>
     </section>
 
-    <figure
-      class="relative isolate overflow-hidden rounded-lg bg-signal-600 px-5 py-14 text-center text-white sm:py-20"
+    <PageQuote
+      quote="The unexamined life is not worth living."
+      quote-lang="en"
+      :image="painting"
+      artwork="The Death of Socrates, 1787 · Jacques-Louis David · The Met"
+      artwork-source="https://www.metmuseum.org/art/collection/search/436105"
+      tone="signal"
     >
-      <img
-        :src="painting"
-        alt=""
-        loading="lazy"
-        class="absolute inset-0 -z-10 size-full object-cover object-[65%_46%] brightness-85"
-      />
-      <blockquote
-        class="mx-auto max-w-[24ch] text-2xl leading-tight font-semibold tracking-tight text-balance sm:text-3xl"
-      >
-        The unexamined life is not worth living.
-      </blockquote>
-      <figcaption class="mt-4 font-hand text-lg">
+      <template #attribution>
         Socrates, in Plato’s <cite>Apology</cite> (38a)
-      </figcaption>
-    </figure>
+      </template>
+    </PageQuote>
 
     <section aria-labelledby="writing-heading">
       <div class="mb-2 flex items-center justify-between">

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import BlogCodeBlock from "~/components/BlogCodeBlock.vue";
+import BlogCodeBlock from "~/components/blog/BlogCodeBlock.vue";
 import { withTrailingSlash } from "ufo";
 
 const route = useRoute();
